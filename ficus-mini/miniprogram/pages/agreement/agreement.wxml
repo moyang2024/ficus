@@ -1,0 +1,6 @@
+<view class="page-flex doc">
+  <view class="topbar">用户协议</view>
+  <scroll-view scroll-y class="scroll-body">
+    <view class="body">欢迎使用「今日吃啥」。本应用为 MVP 演示版本，提供周边餐厅推荐与基础饮食记录。使用即视为您同意本协议。本应用不提供医疗建议，健康数据仅供参考。继续使用即代表您已阅读并同意以上条款。</view>
+  </scroll-view>
+</view>
