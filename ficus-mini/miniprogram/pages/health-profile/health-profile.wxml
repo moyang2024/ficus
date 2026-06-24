@@ -1,0 +1,36 @@
+<view class="page-flex hp">
+  <view class="topbar">健康档案</view>
+  <scroll-view scroll-y class="scroll-body">
+    <view class="card">
+      <view class="card__title">性别</view>
+      <view class="chips">
+        <view class="chip {{gender==='male'?'is-on':''}}" data-v="male" bindtap="pickGender">男</view>
+        <view class="chip {{gender==='female'?'is-on':''}}" data-v="female" bindtap="pickGender">女</view>
+      </view>
+    </view>
+    <view class="card row3">
+      <input class="input" type="number" placeholder="年龄" value="{{age}}" bindinput="onAge"/>
+      <input class="input" type="digit" placeholder="身高 cm" value="{{height}}" bindinput="onHeight"/>
+      <input class="input" type="digit" placeholder="体重 kg" value="{{weight}}" bindinput="onWeight"/>
+    </view>
+    <view class="card">
+      <view class="card__title">活动量</view>
+      <view class="chips">
+        <view wx:for="{{actOpts}}" wx:key="value" class="chip {{activity===item.value?'is-on':''}}" data-v="{{item.value}}" bindtap="pickAct">{{item.label}}</view>
+      </view>
+    </view>
+    <view class="card">
+      <view class="card__title">目标</view>
+      <view class="chips">
+        <view wx:for="{{goalOpts}}" wx:key="value" class="chip {{goal===item.value?'is-on':''}}" data-v="{{item.value}}" bindtap="pickGoal">{{item.label}}</view>
+      </view>
+    </view>
+    <view class="btn-primary save-btn" bindtap="onSave">计算我的热量目标</view>
+    <view wx:if="{{result}}" class="result">
+      <view>BMR 基础代谢：<text class="num">{{result.bmr}}</text> kcal</view>
+      <view>TDEE 每日消耗：<text class="num">{{result.tdee}}</text> kcal</view>
+      <view>每日热量配额：<text class="num">{{result.calorie_target}}</text> kcal</view>
+    </view>
+    <view class="disclaimer">* 基于 Mifflin-St Jeor 公式，仅供参考，不构成医疗建议。</view>
+  </scroll-view>
+</view>

@@ -1,0 +1,19 @@
+<view class="page-flex mine">
+  <view class="topbar">我的</view>
+  <scroll-view scroll-y class="scroll-body">
+    <view class="profile">
+      <view class="profile__avatar">{{avatar?'🖼':'👤'}}</view>
+      <view class="profile__name">{{nickname}}</view>
+    </view>
+    <view class="menu">
+      <view wx:for="{{menu}}" wx:key="key" class="menu__item" data-key="{{item.key}}" bindtap="onMenu">
+        {{item.label}} <text class="arrow">›</text>
+      </view>
+    </view>
+    <view class="links">
+      <view bindtap="onAgreement">用户协议</view>
+      <view bindtap="onPrivacy">隐私政策</view>
+    </view>
+    <view class="about">关于「今日吃啥」v1.0.0</view>
+  </scroll-view>
+</view>

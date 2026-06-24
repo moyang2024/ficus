@@ -1,0 +1,32 @@
+<wxs module="u">
+function contains(arr, v) {
+  if (!arr) return false;
+  for (var i = 0; i < arr.length; i++) { if (arr[i] === v) return true; }
+  return false;
+}
+module.exports = { contains: contains };
+</wxs>
+<view class="page-flex pref">
+  <view class="topbar">口味偏好</view>
+  <scroll-view scroll-y class="scroll-body">
+    <view class="card">
+      <view class="card__title">默认预算（元/人）</view>
+      <input class="input" type="digit" value="{{budget}}" bindinput="onBudget"/>
+    </view>
+    <view class="card">
+      <view class="card__title">偏好菜系</view>
+      <view class="chips">
+        <view wx:for="{{cuisineOpts}}" wx:key="*this" class="chip {{u.contains(preferred,item)?'is-on':''}}"
+              data-v="{{item}}" bindtap="toggleCuisine">{{item}}</view>
+      </view>
+    </view>
+    <view class="card">
+      <view class="card__title">忌口食材</view>
+      <view class="chips">
+        <view wx:for="{{avoidOpts}}" wx:key="*this" class="chip {{u.contains(avoid,item)?'is-on':''}}"
+              data-v="{{item}}" bindtap="toggleAvoid">{{item}}</view>
+      </view>
+    </view>
+    <view class="btn-primary save-btn" bindtap="onSave">保存</view>
+  </scroll-view>
+</view>
