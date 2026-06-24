@@ -1,0 +1,21 @@
+@import '../../styles/theme';
+.detail { padding: 0 32rpx; box-sizing: border-box; }
+.topbar { padding: 24rpx 0; font-size: 28rpx; color: $text-sub; }
+.name { font-size: 40rpx; font-weight: 600; margin: 16rpx 0; }
+.meta { display: flex; gap: 24rpx; color: $text-sub; font-size: 26rpx; margin-bottom: 16rpx; }
+.cuisine { color: $theme; }
+.row { font-size: 26rpx; color: $text-sub; margin: 8rpx 0; }
+.tags { display: flex; gap: 12rpx; flex-wrap: wrap; margin: 16rpx 0; }
+.tag { font-size: 22rpx; padding: 4rpx 16rpx; border-radius: 999rpx; background: $bg-page; color: $text-sub; }
+.section-title { font-size: 30rpx; font-weight: 600; margin: 32rpx 0 16rpx; }
+.dishes { white-space: nowrap; }
+.dish { display: inline-block; width: 240rpx; margin-right: 20rpx; background: $bg-card; border-radius: 16rpx; padding: 24rpx; box-shadow: $shadow-card; }
+.dish__name { font-size: 28rpx; font-weight: 600; }
+.dish__cal { font-size: 24rpx; color: $text-sub; margin-top: 8rpx; }
+.health-note { font-size: 26rpx; color: $text-sub; line-height: 1.6; background: $theme-light; padding: 24rpx; border-radius: 16rpx; }
+.error { text-align: center; padding: 120rpx 0; color: $text-sub; }
+.error text { color: $theme; }
+.actionbar { display: flex; gap: 20rpx; padding: 20rpx 0; border-top: 1rpx solid $border; }
+.action { flex: 1; text-align: center; padding: 22rpx 0; border-radius: 999rpx; background: $bg-card; font-size: 28rpx; }
+.action.is-on { color: $theme; }
+.action--primary { background: $theme; color: #fff; }

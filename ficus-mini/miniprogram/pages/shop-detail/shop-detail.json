@@ -1,0 +1,4 @@
+{
+  "renderer": "skyline",
+  "usingComponents": { "safe-area": "/components/safe-area/safe-area" }
+}
