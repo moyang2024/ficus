@@ -9,6 +9,8 @@ miniprogram_npm/
 # Local data / runtime
 ficus-server/data/*.db
 *.db-journal
+*.db-shm
+*.db-wal
 
 # Logs
 *.log
