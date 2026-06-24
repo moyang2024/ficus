@@ -1,0 +1,4 @@
+<view class="switch">
+  <view class="switch__item {{meal==='lunch'?'is-active':''}}" data-meal="lunch" bindtap="onSwitch">午餐</view>
+  <view class="switch__item {{meal==='dinner'?'is-active':''}}" data-meal="dinner" bindtap="onSwitch">晚餐</view>
+</view>

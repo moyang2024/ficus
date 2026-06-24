@@ -1,0 +1,10 @@
+@import '../../styles/theme';
+@import '../../styles/motion';
+.switch {
+  display: flex; background: #f0f0f2; border-radius: 999rpx; padding: 4rpx;
+  &__item {
+    padding: 8rpx 28rpx; font-size: 26rpx; color: $text-sub; border-radius: 999rpx;
+    transition: all $dur-base $ease-out;
+  }
+  &__item.is-active { background: $theme; color: #fff; }
+}
