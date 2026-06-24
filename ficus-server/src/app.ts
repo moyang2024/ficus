@@ -2,6 +2,7 @@ import express from 'express'
 import { authRouter } from './routes/auth'
 import { shopsRouter } from './routes/shops'
 import { userRouter } from './routes/user'
+import { healthRouter } from './routes/health'
 import { requireAuth } from './middleware/auth'
 
 export function createApp() {
@@ -11,5 +12,6 @@ export function createApp() {
   app.use('/api/auth', authRouter)
   app.use('/api/shops', requireAuth, shopsRouter)
   app.use('/api/user', requireAuth, userRouter)
+  app.use('/api/health', requireAuth, healthRouter)
   return app
 }
