@@ -1,0 +1,18 @@
+@import '../../styles/theme';
+.health { padding: 0 32rpx; box-sizing: border-box; }
+.topbar { padding: 24rpx 0; font-size: 34rpx; font-weight: 600; }
+.target-card { background: $bg-card; border-radius: $radius-card; padding: 40rpx; box-shadow: $shadow-card; margin-bottom: 24rpx; }
+.target-card__num { font-size: 48rpx; font-weight: 700; color: $theme; margin-bottom: 24rpx; }
+.unit { font-size: 26rpx; color: $text-sub; font-weight: 400; }
+.card { background: $bg-card; border-radius: $radius-card; padding: 32rpx; box-shadow: $shadow-card; margin-bottom: 24rpx; }
+.card__title { font-size: 30rpx; font-weight: 600; margin-bottom: 20rpx; }
+.meal-pick { display: flex; gap: 16rpx; margin-bottom: 20rpx; }
+.meal-pick__item { flex: 1; text-align: center; padding: 14rpx 0; border-radius: 999rpx; background: $bg-page; font-size: 26rpx; }
+.meal-pick__item.is-on { background: $theme; color: #fff; }
+.input { width: 100%; box-sizing: border-box; padding: 20rpx 24rpx; background: $bg-page; border-radius: 16rpx; font-size: 28rpx; margin-bottom: 16rpx; }
+.add-btn { padding: 22rpx 0; }
+.rec { display: flex; justify-content: space-between; align-items: center; padding: 16rpx 0; border-bottom: 1rpx solid $border; font-size: 28rpx; }
+.rec__type { color: $theme; margin-right: 8rpx; }
+.rec__del { color: $danger; font-size: 24rpx; }
+.tip { font-size: 26rpx; color: $text-main; margin: 16rpx 0; }
+.disclaimer { font-size: 22rpx; color: $text-sub; padding-bottom: 40rpx; }
