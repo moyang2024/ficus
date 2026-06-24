@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+miniprogram_npm/
+
+# Local data / runtime
+ficus-server/data/*.db
+*.db-journal
+
+# Logs
+*.log
+logs/
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# WeChat DevTools
+project.private.config.json
