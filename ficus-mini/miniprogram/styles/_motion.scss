@@ -1,0 +1,29 @@
+$dur-fast: 100ms;
+$dur-base: 200ms;
+$dur-card: 250ms;
+$dur-slow: 300ms;
+$ease-out: cubic-bezier(0, 0, 0.2, 1);
+$ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+$ease-spring: cubic-bezier(0.17, 0.89, 0.32, 1.28);
+
+// 入场动效
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(20rpx); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes card-in {
+  from { opacity: 0; transform: translateY(30rpx); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+// 降级：减少动态效果时，所有位移/缩放/弹性退化为纯淡入
+.reduce-motion {
+  .anim-translate, .anim-scale, .anim-spring {
+    animation: fade-in $dur-base $ease-out !important;
+    transition: opacity $dur-base !important;
+  }
+}

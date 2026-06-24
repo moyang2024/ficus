@@ -1,0 +1,27 @@
+@import './styles/theme';
+@import './styles/motion';
+
+page {
+  background: $bg-page;
+  color: $text-main;
+  font-size: 28rpx;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page-flex {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+.scroll-body {
+  flex: 1;
+  min-height: 0; // Skyline 下 scroll-view 需要确定高度
+}
+
+// 通用按钮
+.btn-primary {
+  background: $theme;
+  color: #fff;
+  border-radius: 999rpx;
+  text-align: center;
+}
