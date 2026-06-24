@@ -1,0 +1,9 @@
+{
+  "renderer": "skyline",
+  "usingComponents": {
+    "meal-switch": "/components/meal-switch/meal-switch",
+    "restaurant-card": "/components/restaurant-card/restaurant-card",
+    "filter-bar": "/components/filter-bar/filter-bar",
+    "empty-state": "/components/empty-state/empty-state"
+  }
+}
