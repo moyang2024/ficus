@@ -1,0 +1,20 @@
+@import '../../styles/theme';
+@import '../../styles/motion';
+.root { position: fixed; left: 0; top: 0; right: 0; bottom: 0; z-index: 100; }
+.mask { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.4); animation: fade-in $dur-base $ease-out; }
+.panel {
+  position: absolute; left: 0; right: 0; bottom: 0; background: $bg-card;
+  border-radius: 32rpx 32rpx 0 0; padding: 32rpx; max-height: 70vh;
+  animation: slide-up $dur-card $ease-out;
+}
+@keyframes slide-up { from { transform: translateY(100%); } to { transform: translateY(0); } }
+.panel__head { font-size: 32rpx; font-weight: 600; margin-bottom: 24rpx; }
+.panel__body { max-height: 50vh; overflow-y: auto; }
+.group { margin-bottom: 24rpx; }
+.group__title { font-size: 26rpx; color: $text-sub; margin-bottom: 16rpx; }
+.group__opts { display: flex; flex-wrap: wrap; gap: 16rpx; }
+.opt { padding: 12rpx 28rpx; border-radius: 999rpx; background: $bg-page; font-size: 26rpx; border: 1rpx solid $border; }
+.opt.is-on { background: $theme-light; color: $theme; border-color: $theme; }
+.panel__foot { display: flex; gap: 24rpx; margin-top: 24rpx; }
+.panel__btn { flex: 1; text-align: center; padding: 22rpx 0; border-radius: 999rpx; }
+.panel__btn--ghost { background: $bg-page; color: $text-main; }

@@ -1,0 +1,9 @@
+<view class="cp">
+  <view class="cp__top">
+    <text>{{intake}} kcal</text>
+    <text wx:if="{{target}}">/ {{target}} kcal（{{percent}}%）</text>
+  </view>
+  <view class="cp__track">
+    <view class="cp__fill {{overflow?'is-overflow':''}}" style="width:{{percent}}%"></view>
+  </view>
+</view>

@@ -1,0 +1,17 @@
+<view class="card {{_pressing?'is-press':''}} {{fresh?'card-in':''}} {{mode==='list'?'is-list':''}}" bindtap="onDetail">
+  <view class="card__head">
+    <view class="card__name">{{shop.name}}</view>
+    <view class="card__fav {{shop.favorited?'is-on':''}}" catchtap="onFavorite">{{shop.favorited ? '❤' : '♡'}}</view>
+  </view>
+  <view class="card__meta">
+    <text>⭐ {{shop.rating}}</text>
+    <text>¥{{shop.avg_price}}/人</text>
+    <text wx:if="{{shop.distanceKm}}">{{shop.distanceKm}}km</text>
+    <text class="card__cuisine">{{shop.cuisine}}</text>
+  </view>
+  <view class="card__tags">
+    <text wx:for="{{shop.health_tags}}" wx:key="*this" class="tag tag--health">{{item}}</text>
+    <text wx:for="{{shop.featured_tags}}" wx:key="*this" class="tag">{{item}}</text>
+  </view>
+  <view wx:if="{{mode==='recommend'}}" class="card__more">查看详情 ›</view>
+</view>

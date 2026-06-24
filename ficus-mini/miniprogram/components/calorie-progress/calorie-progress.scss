@@ -1,0 +1,7 @@
+@import '../../styles/theme';
+@import '../../styles/motion';
+.cp { width: 100%; }
+.cp__top { display: flex; justify-content: space-between; font-size: 26rpx; color: $text-sub; margin-bottom: 16rpx; }
+.cp__track { height: 20rpx; background: $bg-page; border-radius: 999rpx; overflow: hidden; }
+.cp__fill { height: 100%; background: $theme; border-radius: 999rpx; transition: width $dur-slow $ease-out; }
+.cp__fill.is-overflow { background: $danger; }

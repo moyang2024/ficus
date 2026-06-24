@@ -1,0 +1,29 @@
+<wxs module="u">
+function contains(arr, v) {
+  if (!arr) return false;
+  var i = 0;
+  for (; i < arr.length; i++) { if (arr[i] === v) return true; }
+  return false;
+}
+module.exports = { contains: contains };
+</wxs>
+<view wx:if="{{show}}" class="root">
+  <view class="mask" bindtap="onMask"></view>
+  <view class="panel">
+    <view class="panel__head">筛选</view>
+    <view class="panel__body">
+      <view class="group" wx:for="{{groups}}" wx:key="field" wx:for-item="g">
+        <view class="group__title">{{g.label}}</view>
+        <view class="group__opts">
+          <view wx:for="{{g.options}}" wx:key="value" wx:for-item="opt"
+                class="opt {{u.contains(_draft[g.field], opt.value)?'is-on':''}}"
+                data-field="{{g.field}}" data-value="{{opt.value}}" bindtap="onToggle">{{opt.label}}</view>
+        </view>
+      </view>
+    </view>
+    <view class="panel__foot">
+      <view class="panel__btn panel__btn--ghost" bindtap="onReset">重置</view>
+      <view class="panel__btn btn-primary" bindtap="onConfirm">确认</view>
+    </view>
+  </view>
+</view>
