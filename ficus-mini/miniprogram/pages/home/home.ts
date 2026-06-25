@@ -123,6 +123,12 @@ Component({
         },
       })
     },
+    onResetFilters() {
+      this.setData({ budgetCode: '', cuisine: '', onlyFavorite: false }, () => {
+        this.refreshTags()
+        this.recommendIfDone()
+      })
+    },
     onFilterTap(e: WechatMiniprogram.CustomEvent) {
       const key = e.detail.key
       if (key === 'budget') return this.openPanel('budget')

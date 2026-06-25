@@ -22,7 +22,7 @@
       <view wx:if="{{decisionState==='done'}}" class="result">
         <restaurant-card wx:if="{{card}}" shop="{{card}}" mode="recommend" fresh="{{cardFresh}}"
                          bind:detail="onDetail" bind:favorite="onFavorite"/>
-        <empty-state wx:else desc="没有符合条件的餐厅" actionText="换一批" bind:action="onRefresh"/>
+        <empty-state wx:else desc="没有符合条件的餐厅" actionText="重置筛选" bind:action="onResetFilters"/>
       </view>
 
       <view wx:if="{{showHint}}" class="hint">已刷新多次，试试调整筛选条件 <text class="hint__x" bindtap="onCloseHint">✕</text></view>
