@@ -1,5 +1,5 @@
 <view class="page-flex home {{reduceMotion?'reduce-motion':''}}" style="padding-top:{{statusBarHeight}}px">
-  <view class="topbar anim-translate">
+  <view class="topbar anim-translate" style="height:{{navContentHeight}}px;padding-right:{{menuRightSpace}}px">
     <view class="topbar__loc" bindtap="onRelocate">
       <text>📍 {{locationText}}</text>
     </view>
