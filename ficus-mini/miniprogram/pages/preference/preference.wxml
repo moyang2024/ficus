@@ -7,7 +7,7 @@ function contains(arr, v) {
 module.exports = { contains: contains };
 </wxs>
 <view class="page-flex pref" style="padding-top:{{statusBarHeight}}px">
-  <view class="topbar">口味偏好</view>
+  <nav-bar title="口味偏好"></nav-bar>
   <scroll-view scroll-y class="scroll-body">
     <view class="card">
       <view class="card__title">默认预算（元/人）</view>

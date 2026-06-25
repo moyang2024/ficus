@@ -1,0 +1,21 @@
+@import '../../styles/theme';
+.navbar {
+  position: relative;
+  display: flex; align-items: center; box-sizing: border-box;
+  &__back {
+    display: flex; align-items: center; justify-content: center;
+    width: 64rpx; height: 64rpx; margin-left: -12rpx;
+  }
+  &__back::before {
+    content: '';
+    width: 20rpx; height: 20rpx;
+    border-left: 4rpx solid $text-main;
+    border-bottom: 4rpx solid $text-main;
+    transform: rotate(45deg); /* 粗实左箭头 */
+  }
+  &__title {
+    position: absolute; left: 50%; transform: translateX(-50%);
+    font-size: 32rpx; font-weight: 600; color: $text-main;
+    max-width: 60%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+  }
+}

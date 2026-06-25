@@ -1,5 +1,5 @@
 <view class="page-flex detail" style="padding-top:{{statusBarHeight}}px">
-  <view class="topbar" bindtap="onBack">‹ 返回</view>
+  <nav-bar title="餐厅详情"></nav-bar>
   <scroll-view scroll-y class="scroll-body" wx:if="{{loadStatus==='success' && shop}}">
     <view class="name">{{shop.name}}</view>
     <view class="meta">

@@ -1,5 +1,5 @@
 <view class="page-flex hp" style="padding-top:{{statusBarHeight}}px">
-  <view class="topbar">健康档案</view>
+  <nav-bar title="健康档案"></nav-bar>
   <scroll-view scroll-y class="scroll-body">
     <view class="card">
       <view class="card__title">性别</view>
