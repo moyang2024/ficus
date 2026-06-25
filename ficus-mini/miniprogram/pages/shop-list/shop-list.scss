@@ -16,7 +16,9 @@
 .nav2 { display: flex; align-items: center; gap: 16rpx; padding: 8rpx 0; box-sizing: border-box; }
 .nav2__search { flex: 1; min-width: 0; }
 .nav2__input {
-  width: 100%; box-sizing: border-box; padding: 24rpx 32rpx; /* 加高 */
+  width: 100%; box-sizing: border-box;
+  height: 76rpx; line-height: 76rpx; /* 固定高 + 等高行高，避免占位文字被截断、聚焦文字上移 */
+  padding: 0 32rpx;
   background: $bg-card; border-radius: 999rpx; font-size: 30rpx;
 }
 .nav2__filter { color: $theme; font-size: 28rpx; }
