@@ -3,6 +3,7 @@
     "meal-switch": "/components/meal-switch/meal-switch",
     "restaurant-card": "/components/restaurant-card/restaurant-card",
     "filter-bar": "/components/filter-bar/filter-bar",
+    "filter-panel": "/components/filter-panel/filter-panel",
     "empty-state": "/components/empty-state/empty-state"
   }
 }

@@ -28,10 +28,13 @@
       <view wx:if="{{showHint}}" class="hint">已刷新多次，试试调整筛选条件 <text class="hint__x" bindtap="onCloseHint">✕</text></view>
 
       <view class="filters anim-translate">
-        <filter-bar tags="{{filterTags}}" active="{{activeFilter}}" bind:change="onTag" bind:more="onMore"/>
+        <filter-bar tags="{{filterTags}}" bind:tap="onFilterTap"/>
       </view>
 
       <view class="all-link anim-translate" bindtap="onMore">查看全部周边餐厅 ›</view>
     </view>
   </scroll-view>
+
+  <filter-panel show="{{panelOpen}}" groups="{{panelGroups}}" selected="{{panelSelected}}"
+                bind:confirm="onPanelConfirm" bind:close="onPanelClose"/>
 </view>

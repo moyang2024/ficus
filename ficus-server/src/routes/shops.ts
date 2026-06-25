@@ -49,20 +49,33 @@ function round2(n: number) {
   return Math.round(n * 100) / 100
 }
 
-/** GET /api/shops/recommend?lat&lng&meal */
+/** GET /api/shops/recommend?lat&lng&meal&cuisine&max_price&only_favorite&exclude_blacklist */
 shopsRouter.get('/recommend', (req: AuthedRequest, res) => {
   const lat = Number(req.query.lat)
   const lng = Number(req.query.lng)
+  const cuisine = (req.query.cuisine as string) || ''
+  const maxPrice = req.query.max_price ? Number(req.query.max_price) : 0
+  const onlyFavorite = req.query.only_favorite === '1'
+  const excludeBlacklist = req.query.exclude_blacklist !== '0' // 默认排除
+
   const pref = getUserPref(req.user!.id)
+  const favIds = getFavoriteIds(req.user!.id)
+  const blIds = excludeBlacklist ? getBlacklistIds(req.user!.id) : []
+
+  // 先按「单菜系 / 仅收藏」预过滤（recommend() 内不包含这两类规则）
+  let shops = allShops()
+  if (cuisine) shops = shops.filter((s) => s.cuisine === cuisine)
+  if (onlyFavorite) shops = shops.filter((s) => favIds.has(s.id))
+
   const ctx = {
     userLat: lat,
     userLng: lng,
-    budget: pref.budget,
+    budget: maxPrice || pref.budget,
     preferredCuisines: pref.preferred_cuisines,
     avoidCuisines: deriveAvoidCuisines(pref.avoid_ingredients),
-    blacklistShopIds: getBlacklistIds(req.user!.id),
+    blacklistShopIds: blIds,
   }
-  const shop = recommend(allShops(), ctx)
+  const shop = recommend(shops, ctx)
   res.json({ ok: true, shop: shop ?? null })
 })
 

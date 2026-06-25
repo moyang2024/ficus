@@ -1,6 +1,5 @@
 <scroll-view scroll-x class="bar">
   <view wx:for="{{tags}}" wx:key="key"
-        class="bar__item {{active===item.key?'is-active':''}}"
-        data-key="{{item.key}}" bindtap="onTag">{{item.label}}</view>
-  <view class="bar__item bar__more" bindtap="onMore">筛选 ▾</view>
+        class="bar__item {{item.active?'is-active':''}}"
+        data-key="{{item.key}}" bindtap="onTap">{{item.label}}</view>
 </scroll-view>

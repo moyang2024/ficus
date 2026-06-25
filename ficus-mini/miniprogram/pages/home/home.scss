@@ -25,11 +25,11 @@
   animation: fade-in $dur-slow $ease-out 100ms both;
   transition: transform $dur-base $ease-out;
   &.is-press { transform: scale(0.92); }
-  &.loading { transform: translateY(-120rpx); transition: transform $dur-slow $ease-in-out; }
+  &.loading { transition: transform $dur-slow $ease-in-out; }
   &.done {
     width: auto; height: auto; padding: 14rpx 40rpx; border-radius: 999rpx;
     font-size: 28rpx; box-shadow: none; background: $bg-card; color: $theme;
-    transform: translateY(-120rpx); font-weight: 400;
+    font-weight: 400;
   }
   &__spinner {
     width: 56rpx; height: 56rpx; border: 6rpx solid rgba(255,255,255,0.4);
