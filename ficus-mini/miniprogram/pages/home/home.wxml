@@ -1,9 +1,11 @@
 <view class="page-flex home {{reduceMotion?'reduce-motion':''}}" style="padding-top:{{statusBarHeight}}px">
-  <view class="topbar anim-translate" style="height:{{navContentHeight}}px;padding-right:{{menuRightSpace}}px">
+  <view class="topbar anim-translate" style="height:{{navContentHeight}}px">
     <view class="topbar__loc" bindtap="onRelocate">
       <text>📍 {{locationText}}</text>
     </view>
-    <meal-switch bind:change="onMealChange"/>
+    <view class="topbar__center">
+      <meal-switch bind:change="onMealChange"/>
+    </view>
   </view>
 
   <scroll-view scroll-y class="scroll-body">

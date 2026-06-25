@@ -4,9 +4,14 @@
 .home { padding: 0 32rpx; box-sizing: border-box; }
 
 .topbar {
-  display: flex; justify-content: space-between; align-items: center;
+  position: relative;
+  display: flex; align-items: center;
   box-sizing: border-box; animation: fade-up $dur-base $ease-out both;
   &__loc { font-size: 28rpx; color: $text-main; }
+  &__center {
+    position: absolute; left: 50%; top: 50%;
+    transform: translate(-50%, -50%);
+  }
 }
 
 .decision { display: flex; flex-direction: column; align-items: center; padding: 60rpx 0 40rpx; }
