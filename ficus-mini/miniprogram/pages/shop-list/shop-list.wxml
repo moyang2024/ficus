@@ -1,11 +1,15 @@
 <view class="page-flex list" style="padding-top:{{statusBarHeight}}px">
-  <view class="navbar" style="height:{{navContentHeight}}px;padding-right:{{menuRightSpace}}px">
-    <view class="navbar__back" bindtap="onBack">‹</view>
-    <view class="navbar__search">
-      <input class="navbar__input" placeholder="搜索餐厅名称" value="{{keyword}}"
+  <view class="nav1" style="height:{{navContentHeight}}px">
+    <view class="nav1__back" bindtap="onBack">‹</view>
+    <view class="nav1__title">附近餐厅</view>
+  </view>
+
+  <view class="nav2">
+    <view class="nav2__search">
+      <input class="nav2__input" placeholder="搜索餐厅名称" value="{{keyword}}"
              bindinput="onSearch" bindconfirm="onSearchConfirm" confirm-type="search"/>
     </view>
-    <view class="navbar__filter" bindtap="onOpenPanel">筛选</view>
+    <view class="nav2__filter" bindtap="onOpenPanel">筛选</view>
   </view>
 
   <view class="sort">
