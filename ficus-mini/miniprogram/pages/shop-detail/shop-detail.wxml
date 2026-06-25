@@ -1,4 +1,4 @@
-<view class="page-flex detail">
+<view class="page-flex detail" style="padding-top:{{statusBarHeight}}px">
   <view class="topbar" bindtap="onBack">‹ 返回</view>
   <scroll-view scroll-y class="scroll-body" wx:if="{{loadStatus==='success' && shop}}">
     <view class="name">{{shop.name}}</view>

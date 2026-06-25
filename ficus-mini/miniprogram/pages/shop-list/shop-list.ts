@@ -2,6 +2,7 @@ import { request } from '../../utils/request'
 import { ensureLogin } from '../../utils/auth'
 import { ensureLocation } from '../../utils/location'
 import { buildQuery } from '../../utils/query'
+import { safeTop } from '../../behaviors/safe-top'
 import type { Shop, LoadStatus } from '../../types'
 
 const SORTS = [
@@ -18,6 +19,7 @@ const FILTER_GROUPS = [
 ]
 
 Component({
+  behaviors: [safeTop],
   data: {
     keyword: '',
     sort: 'recommend',

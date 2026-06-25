@@ -1,5 +1,6 @@
 import { request } from '../../utils/request'
 import { track } from '../../utils/track'
+import { safeTop } from '../../behaviors/safe-top'
 
 interface ProfileResult {
   bmr: number
@@ -20,6 +21,7 @@ const GOAL = [
 ]
 
 Component({
+  behaviors: [safeTop],
   data: {
     gender: 'male',
     age: 30,

@@ -3,9 +3,11 @@ import { ensureLocation } from '../../utils/location'
 import { request } from '../../utils/request'
 import { track } from '../../utils/track'
 import { playSwitch } from '../../utils/motion'
+import { safeTop } from '../../behaviors/safe-top'
 import type { Shop } from '../../types'
 
 Component({
+  behaviors: [safeTop],
   data: {
     reduceMotion: false,
     locationText: '正在定位…',

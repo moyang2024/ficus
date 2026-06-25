@@ -1,8 +1,10 @@
 import { request } from '../../utils/request'
 import { track } from '../../utils/track'
+import { safeTop } from '../../behaviors/safe-top'
 import type { Shop, LoadStatus } from '../../types'
 
 Component({
+  behaviors: [safeTop],
   data: {
     id: 0,
     shop: null as Shop | null,

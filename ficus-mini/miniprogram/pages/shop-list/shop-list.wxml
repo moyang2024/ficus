@@ -1,4 +1,4 @@
-<view class="page-flex list">
+<view class="page-flex list" style="padding-top:{{statusBarHeight}}px">
   <view class="topbar">
     <view class="search">
       <input class="search__input" placeholder="搜索餐厅名称" value="{{keyword}}" bindinput="onSearch" bindconfirm="onSearchConfirm" confirm-type="search"/>

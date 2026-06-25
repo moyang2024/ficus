@@ -1,10 +1,12 @@
 import { request } from '../../utils/request'
 import { track } from '../../utils/track'
+import { safeTop } from '../../behaviors/safe-top'
 
 const CUISINES = ['川菜', '粤菜', '日料', '轻食', '快餐', '面食', '火锅', '西餐', '韩餐', '中餐']
 const AVOID = ['辣', '海鲜', '油']
 
 Component({
+  behaviors: [safeTop],
   data: {
     budget: 50,
     preferred: [] as string[],

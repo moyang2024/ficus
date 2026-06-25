@@ -1,5 +1,6 @@
 import { request } from '../../utils/request'
 import { track } from '../../utils/track'
+import { safeTop } from '../../behaviors/safe-top'
 
 const MEAL_OPTS = [
   { value: 'breakfast', label: '早餐' },
@@ -15,6 +16,7 @@ interface MealRecord {
 }
 
 Component({
+  behaviors: [safeTop],
   data: {
     intake: 0,
     target: null as number | null,
