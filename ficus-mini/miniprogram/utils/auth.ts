@@ -28,7 +28,7 @@ export function login(): Promise<LoginResult> {
             app.globalData.token = token
             app.globalData.userId = user.id
             app.globalData.openid = user.openid
-            app.loginReady?.()
+            if (app.loginReady) app.loginReady()
             resolve({ token, userId: user.id, openid: user.openid })
           })
           .catch(reject)

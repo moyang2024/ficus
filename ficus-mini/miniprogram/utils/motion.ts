@@ -14,7 +14,7 @@ export function playSwitch(opts: {
   if (opts.isBusy()) return false
   opts.setBusy(true)
   opts.onLeave()
-  setTimeout(() => opts.onEnter(), opts.gapMs ?? 80)
-  setTimeout(() => opts.setBusy(false), opts.totalMs ?? 450)
+  setTimeout(() => opts.onEnter(), opts.gapMs != null ? opts.gapMs : 80)
+  setTimeout(() => opts.setBusy(false), opts.totalMs != null ? opts.totalMs : 450)
   return true
 }
