@@ -1,6 +1,6 @@
 <view class="page-flex list" style="padding-top:{{statusBarHeight}}px">
   <view class="nav1" style="height:{{navContentHeight}}px">
-    <view class="nav1__back" bindtap="onBack">‹</view>
+    <view class="nav1__back" bindtap="onBack"></view>
     <view class="nav1__title">附近餐厅</view>
   </view>
 
