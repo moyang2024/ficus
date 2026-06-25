@@ -1,12 +1,21 @@
 @import '../../styles/theme';
 .list { padding: 0 32rpx; box-sizing: border-box; }
-.topbar { padding: 16rpx 0; }
-.search__input {
-  width: 100%; box-sizing: border-box; padding: 18rpx 28rpx; background: $bg-card;
-  border-radius: 999rpx; font-size: 28rpx;
+
+// 第一行：返回 / 搜索 / 筛选（高度与胶囊对齐，右侧避让胶囊）
+.navbar {
+  display: flex; align-items: center; gap: 16rpx; box-sizing: border-box;
+  &__back { width: 40rpx; font-size: 48rpx; line-height: 1; color: $text-main; }
+  &__search { flex: 1; min-width: 0; }
+  &__input {
+    width: 100%; box-sizing: border-box; padding: 14rpx 28rpx;
+    background: $bg-card; border-radius: 999rpx; font-size: 28rpx;
+  }
+  &__filter { color: $theme; font-size: 28rpx; }
 }
-.sort { display: flex; gap: 24rpx; padding: 20rpx 0; }
+
+// 第二行：排序
+.sort { display: flex; gap: 24rpx; padding: 16rpx 0; }
 .sort__item { font-size: 26rpx; color: $text-sub; padding-bottom: 8rpx; }
 .sort__item.is-active { color: $theme; border-bottom: 4rpx solid $theme; font-weight: 600; }
-.filter-btn { text-align: right; color: $theme; font-size: 26rpx; padding-bottom: 12rpx; }
+
 .cards { padding-bottom: 40rpx; }

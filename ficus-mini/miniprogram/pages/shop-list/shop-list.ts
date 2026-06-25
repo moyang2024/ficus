@@ -96,6 +96,9 @@ Component({
     onRetry() {
       this.load()
     },
+    onBack() {
+      wx.navigateBack()
+    },
     onFavorite(e: WechatMiniprogram.CustomEvent) {
       const { id, favorited } = e.detail
       request({ url: `/user/favorites/${id}`, method: favorited ? 'DELETE' : 'POST' })
