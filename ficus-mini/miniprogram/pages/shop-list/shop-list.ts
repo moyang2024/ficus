@@ -34,13 +34,16 @@ Component({
   },
   onLoad(query: Record<string, string>) {
     this.setData({ _query: query || {} })
+    // 进入即用默认定位加载（从首页进入时 token 已就绪），避免链式 await 卡住首屏
+    this.load()
+    // 并行确保登录 + 真实定位，拿到后刷新一次
     ensureLogin()
       .then(() => ensureLocation())
       .then((loc) => {
         this.setData({ _loc: loc })
         this.load()
       })
-      .catch(() => this.setData({ loadStatus: 'error' }))
+      .catch(() => {})
   },
   methods: {
     buildUrl(): string {
