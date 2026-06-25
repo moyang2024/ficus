@@ -35,6 +35,6 @@
     </view>
   </scroll-view>
 
-  <filter-panel show="{{panelOpen}}" groups="{{panelGroups}}" selected="{{panelSelected}}"
+  <filter-panel show="{{panelOpen}}" multiple="{{false}}" groups="{{panelGroups}}" selected="{{panelSelected}}"
                 bind:confirm="onPanelConfirm" bind:close="onPanelClose"/>
 </view>
