@@ -40,6 +40,18 @@ describe('code2Session', () => {
     await expect(code2Session('x')).rejects.toMatchObject({ code: 'WX_CONFIG', httpStatus: 500 })
   })
 
+  it('40125 → WX_CONFIG / 500', async () => {
+    fetchSpy.mockResolvedValue(jsonResponse({ errcode: 40125, errmsg: 'invalid appsecret' }))
+    await expect(code2Session('x')).rejects.toMatchObject({ code: 'WX_CONFIG', httpStatus: 500 })
+  })
+
+  it('errcode 缺失视为成功', async () => {
+    fetchSpy.mockResolvedValue(jsonResponse({ openid: 'oXYZ', session_key: 'sk' }))
+    const r = await code2Session('c')
+    expect(r.openid).toBe('oXYZ')
+    expect(r.session_key).toBe('sk')
+  })
+
   it('未知 errcode → WX_UPSTREAM / 502', async () => {
     fetchSpy.mockResolvedValue(jsonResponse({ errcode: -1, errmsg: 'system busy' }))
     await expect(code2Session('x')).rejects.toMatchObject({ code: 'WX_UPSTREAM', httpStatus: 502 })

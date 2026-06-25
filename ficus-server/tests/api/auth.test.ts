@@ -86,4 +86,13 @@ describe('auth', () => {
       expect(res.body.code).toBe('INVALID_CODE')
     })
   })
+
+  it('生产 code2Session 抛非 WxError → 500 SERVER_ERROR', async () => {
+    code2SessionMock.mockRejectedValue(new Error('boom'))
+    await withProd(async () => {
+      const res = await request(createApp()).post('/api/auth/login').send({ code: 'x' })
+      expect(res.status).toBe(500)
+      expect(res.body).toMatchObject({ ok: false, code: 'SERVER_ERROR' })
+    })
+  })
 })

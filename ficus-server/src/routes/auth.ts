@@ -9,7 +9,7 @@ export const authRouter = Router()
 
 const LoginBody = z.object({ code: z.string().min(1) })
 
-authRouter.post('/login', async (req, res) => {
+authRouter.post('/login', async (req, res, next) => {
   const parsed = LoginBody.safeParse(req.body)
   let code: string
   if (parsed.success) {
@@ -27,7 +27,7 @@ authRouter.post('/login', async (req, res) => {
     if (e instanceof WxError) {
       return res.status(e.httpStatus).json({ ok: false, code: e.code, msg: e.message })
     }
-    throw e
+    return next(e)
   }
 
   const db = getDb()
