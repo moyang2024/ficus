@@ -1,5 +1,4 @@
 {
-  "renderer": "skyline",
   "usingComponents": {
     "calorie-progress": "/components/calorie-progress/calorie-progress",
     "empty-state": "/components/empty-state/empty-state"

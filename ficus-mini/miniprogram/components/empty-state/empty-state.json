@@ -1,1 +1,3 @@
-{ "component": true, "renderer": "skyline" }
+{
+  "component": true
+}

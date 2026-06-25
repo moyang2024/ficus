@@ -1,5 +1,4 @@
 {
-  "renderer": "skyline",
   "usingComponents": {
     "restaurant-card": "/components/restaurant-card/restaurant-card",
     "filter-panel": "/components/filter-panel/filter-panel",

@@ -1,5 +1,4 @@
 {
-  "renderer": "skyline",
   "usingComponents": {
     "meal-switch": "/components/meal-switch/meal-switch",
     "restaurant-card": "/components/restaurant-card/restaurant-card",
