@@ -23,7 +23,7 @@ module.exports = { contains: contains };
     </view>
     <view class="panel__foot">
       <view class="panel__btn panel__btn--ghost" bindtap="onReset">重置</view>
-      <view class="panel__btn btn-primary" bindtap="onConfirm">确认</view>
+      <view class="panel__btn panel__btn--primary" bindtap="onConfirm">确认</view>
     </view>
   </view>
 </view>

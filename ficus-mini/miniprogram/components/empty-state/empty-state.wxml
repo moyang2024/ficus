@@ -1,5 +1,5 @@
 <view class="empty anim-translate">
   <view class="empty__icon">🍽️</view>
   <view class="empty__desc">{{desc}}</view>
-  <view wx:if="{{actionText}}" class="empty__btn btn-primary" bindtap="onAction">{{actionText}}</view>
+  <view wx:if="{{actionText}}" class="empty__btn" bindtap="onAction">{{actionText}}</view>
 </view>

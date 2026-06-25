@@ -18,3 +18,4 @@
 .panel__foot { display: flex; gap: 24rpx; margin-top: 24rpx; }
 .panel__btn { flex: 1; text-align: center; padding: 22rpx 0; border-radius: 999rpx; }
 .panel__btn--ghost { background: $bg-page; color: $text-main; }
+.panel__btn--primary { background: $theme; color: #fff; }
