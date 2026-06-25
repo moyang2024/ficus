@@ -1,22 +1,40 @@
 import { Router } from 'express'
+import { z } from 'zod'
 import { getDb } from '../db/connection'
 import { config } from '../config'
+import { signToken } from '../lib/token'
+import { code2Session, WxError } from '../lib/wx'
 
 export const authRouter = Router()
 
-authRouter.post('/login', (req, res) => {
-  const code = (req.body?.code ?? 'guest') as string
-  // dev 模式：openid 由 code 派生；生产应在此调用微信 code2session 换真实 openid
-  // TODO(prod): 接入 wx code2session，替换下面 dev 逻辑
-  if (!config.dev) {
-    return res.status(501).json({ ok: false, code: 'NOT_IMPL', msg: '生产登录未接入' })
+const LoginBody = z.object({ code: z.string().min(1) })
+
+authRouter.post('/login', async (req, res) => {
+  const parsed = LoginBody.safeParse(req.body)
+  let code: string
+  if (parsed.success) {
+    code = parsed.data.code
+  } else if (config.dev) {
+    code = 'guest'
+  } else {
+    return res.status(400).json({ ok: false, code: 'INVALID_CODE', msg: '缺少 code' })
   }
-  const openid = `dev_${code}`
+
+  let openid: string
+  try {
+    openid = config.dev ? `dev_${code}` : (await code2Session(code)).openid
+  } catch (e) {
+    if (e instanceof WxError) {
+      return res.status(e.httpStatus).json({ ok: false, code: e.code, msg: e.message })
+    }
+    throw e
+  }
+
   const db = getDb()
   db.prepare(
-    `INSERT INTO users (openid, nickname, avatar) VALUES (?, ?, '')
-     ON CONFLICT(openid) DO UPDATE SET openid = openid`
-  ).run(openid, `测试用户_${code}`)
+    `INSERT INTO users (openid, nickname, avatar) VALUES (?, '微信用户', '')
+     ON CONFLICT(openid) DO UPDATE SET openid = openid`,
+  ).run(openid)
   const user = db.prepare('SELECT * FROM users WHERE openid = ?').get(openid)
-  res.json({ ok: true, token: `dev_${(user as { id: number }).id}`, user })
+  res.json({ ok: true, token: signToken((user as { id: number }).id), user })
 })
