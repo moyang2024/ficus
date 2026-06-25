@@ -13,11 +13,14 @@
 | 实现范围 | **全栈**（前端 + 后端） | 前端 7 页 + Express 后端，餐厅数据用种子数据 |
 | 运行环境 | **零依赖**：SQLite + 进程内缓存 | 替代 MySQL/Redis，数据模型与接口保持一致，后续可平滑切回；用户本地只需 Node 运行时 |
 | 用户鉴权 | **开发态 Mock 登录** | 前端传 code，后端 dev 模式直接返回固定测试用户 + token；真实 `code2session` 留接口位与 TODO |
-| 小程序渲染器 | **Skyline**（保留现有脚手架） | 固定栏用页面级 Flex 布局替代 `position: fixed`；动效 CSS 优先 |
+| 小程序渲染器 | **WebView** | 2026-06-25 由 Skyline 切换为 WebView；详见下方「决策变更」 |
+
+> **决策变更（2026-06-25）**：渲染器由 brainstorming 阶段选定的 **Skyline** 改为 **WebView**。
+> 切换成本极低——实现时即采用「页面级 Flex 布局 + CSS `@keyframes`/`transition`」，二者均为 WebView 原生能力，无需改页面结构与动效逻辑；反而更贴合 PRD 原本面向 WebView 的技术写法（WXSS 动画 + `position: fixed` + 原生 tabBar），并消除了「未设线上最低基础库则回退 WebView」的提示。代码层只移除了 `renderer:skyline` / `rendererOptions.skyline` 并将 `skylineRenderEnable` 置 false。
 
 > **对 PRD 技术方案的明确偏离（已确认）**：
 > 1. 数据库 SQLite 替代 MySQL、进程内 Map 替代 Redis（接口/模型一致，验收体验一致）。
-> 2. 动效采用 CSS 声明式（`@keyframes` + `transition`）为主，**基本不用** PRD 提到的 `wx.createAnimation`（命令式、偏 WebView 时代，CSS 更贴合 Skyline 且代码更少）。
+> 2. 动效采用 CSS 声明式（`@keyframes` + `transition`）为主，**基本不用** PRD 提到的 `wx.createAnimation`（命令式 API，CSS 声明式代码更少、行为更可预测）。
 > 3. 保留脚手架的 TypeScript + SASS（编译产物即原生 JS + WXSS，与 PRD「原生框架」不冲突）。
 
 ---
@@ -29,9 +32,9 @@ Monorepo 双端结构，在 `e:\code\ficus\` 下：
 ```
 ficus/
 ├── 「今日吃啥」…PRD.md          # 原始 PRD（不动）
-├── ficus-mini/                  # 小程序端（已有脚手架，TS+SASS+Skyline）
+├── ficus-mini/                  # 小程序端（已有脚手架，TS+SASS+WebView）
 │   └── miniprogram/
-│       ├── app.json/ts/scss     # 全局配置、主题、TabBar、Skyline 适配
+│       ├── app.json/ts/scss     # 全局配置、主题、TabBar
 │       ├── styles/              # 主题变量(_theme)、动效令牌(_motion)、全局 mixin
 │       ├── utils/               # request / auth / location / track / motion / algorithm
 │       ├── behaviors/           # pressable（按压反馈）
@@ -55,7 +58,7 @@ ficus/
 
 | 层 | 技术 |
 |---|---|
-| 小程序 | 原生 WXML + WXSS(**SASS**) + **TypeScript** + **Skyline** + glass-easel |
+| 小程序 | 原生 WXML + WXSS(**SASS**) + **TypeScript** + **WebView** + glass-easel |
 | 后端 | Node.js + Express + TypeScript |
 | 数据库 | **SQLite**（`better-sqlite3`，同步 API、零配置） |
 | 缓存 | 进程内 `Map`（带 TTL，替代 Redis） |
@@ -157,9 +160,9 @@ TDEE = BMR × 活动系数（久坐 1.2 / 轻度 1.375 / 中度 1.55 / 高度 1.
 
 `restaurant-card`（推荐/列表两模式）、`filter-bar`（首页快捷标签横滑）、`filter-panel`（列表页半屏筛选）、`meal-switch`（午/晚餐胶囊）、`calorie-progress`（热量进度）、`empty-state`（统一异常/空状态）、`safe-area`（底部安全区）。
 
-### 3.4 Skyline 固定栏适配（关键）
+### 3.4 固定栏布局（关键）
 
-Skyline 不依赖 `position: fixed`，用**页面级 Flex 布局**（Skyline 推荐写法，比 fixed 更干净）：
+固定栏用**页面级 Flex 布局**（顶栏/底栏作为 `scroll-view` 的兄弟节点，自然不滚动）。该写法在 WebView 与 Skyline 下都成立，且比 `position: fixed` 更干净：
 
 ```
 page (display:flex; flex-direction:column; height:100vh)
@@ -167,13 +170,13 @@ page (display:flex; flex-direction:column; height:100vh)
 ├── scroll-view ← flex:1，承载可滚动内容
 └── 底部栏      ← 普通块级，不滚动
 ```
-顶部/底部栏作为 `scroll-view` 兄弟节点自然「固定」，避开 Skyline 对 `position: fixed` 的限制。所有含固定栏的页面统一此骨架。
+所有含固定栏的页面统一此骨架。
 
 ---
 
-## 4. 动效落地方案（Skyline）
+## 4. 动效落地方案（WebView）
 
-**核心原则：CSS 优先**（`@keyframes` + `transition`），Skyline 对二者支持完整；仅手势/帧级响应才上 `worklet`。所有时长/缓动抽成 SCSS 动效令牌，与 PRD 第 4.1.4 参数表 1:1，DRY 且可一处改降级。
+**核心原则：CSS 优先**（`@keyframes` + `transition`），WebView 对二者支持完整。所有时长/缓动抽成 SCSS 动效令牌，与 PRD 第 4.1.4 参数表 1:1，DRY 且可一处改降级。
 
 ### 4.1 动效令牌（`styles/_motion.scss`）
 
@@ -186,7 +189,7 @@ $theme: #FF6B35;
 ```
 全局降级：根节点 `class="reduce-motion"` + `app.globalData.reduceMotion`。
 
-### 4.2 PRD 动效 → Skyline 实现映射
+### 4.2 PRD 动效 → CSS 实现映射
 
 | PRD 动效（4.1.3） | 实现 | 触发方式 |
 |---|---|---|
@@ -204,7 +207,7 @@ $theme: #FF6B35;
 | 异常空状态依次入场 | 子元素 `@keyframes` + 递增 `animation-delay` | 置 `shown=true` |
 | 五次刷新提示滑入/3s 收起 | `transition` translateY | 计数≥5 置 `showHint=true` + setTimeout |
 
-> `wx.createAnimation`（PRD 3.2.3）基本不用——命令式 API 偏 WebView 时代，CSS 声明式更贴合 Skyline、代码更少。
+> `wx.createAnimation`（PRD 3.2.3）基本不用——命令式 API，CSS 声明式代码更少、行为更可预测。
 
 ### 4.3 序列动效时序机（换一批 / 黑名单）
 
