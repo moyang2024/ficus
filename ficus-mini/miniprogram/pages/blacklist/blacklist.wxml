@@ -1,0 +1,13 @@
+<view class="page-flex bl" style="padding-top:{{statusBarHeight}}px">
+  <nav-bar title="我的黑名单"></nav-bar>
+  <scroll-view scroll-y class="scroll-body">
+    <view class="scroll-pad">
+      <view wx:if="{{loadStatus==='success'}}" class="cards">
+        <restaurant-card wx:for="{{shops}}" wx:key="id" shop="{{item}}" mode="blacklist"
+                         bind:detail="onDetail" bind:remove="onRemove"/>
+        <empty-state wx:if="{{shops.length===0}}" desc="黑名单是空的"/>
+      </view>
+      <empty-state wx:if="{{loadStatus==='error'}}" desc="网络开小差了" actionText="重试" bind:action="onRetry"/>
+    </view>
+  </scroll-view>
+</view>

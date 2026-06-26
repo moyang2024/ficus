@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+# 前置依赖：ficus 用户需对 `systemctl restart ficus` 免密 sudo（见 setup.sh 的 sudoers 规则）
+
 APP_DIR="${APP_DIR:-/opt/ficus-server}"
 HEALTH_URL="${HEALTH_URL:-http://127.0.0.1:3000/api/health}"
 HEALTH_TIMEOUT="${HEALTH_TIMEOUT:-15}"
@@ -41,6 +43,12 @@ rollback_dist() {
 main() {
   cd "$APP_DIR"
 
+  # 服务器上有本地改动则中止，避免 reset --hard 静默清掉临时热修
+  if ! git diff --quiet || ! git diff --cached --quiet; then
+    echo "!! aborting: server has local changes; reset --hard would discard them" >&2
+    exit 1
+  fi
+
   BEFORE="$(git rev-parse --short HEAD)"
   BRANCH="$(git rev-parse --abbrev-ref HEAD)"
   echo "==> fetching origin ($BRANCH, was $BEFORE)"
@@ -54,7 +62,7 @@ main() {
   fi
 
   echo "==> building"
-  rm -rf dist.new
+  rm -rf dist dist.new   # 全新构建，避免 tsc 残留已删除源文件的产物
   npm run build
   mv dist dist.new
 
@@ -69,7 +77,7 @@ main() {
     echo "!! health check failed; rolling back" >&2
     if rollback_dist; then
       restart_service
-      echo "!! rolled back to dist.prev; service restarted" >&2
+      echo "!! rolled back to dist.prev; service restarted (health NOT re-verified — check manually)" >&2
     else
       echo "!! no dist.prev to roll back to; service left in failed state" >&2
     fi
