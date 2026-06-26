@@ -4,6 +4,8 @@ export interface LoginResult {
   token: string
   userId: number
   openid: string
+  nickname: string
+  avatar: string
 }
 
 export function isLoggedIn(): boolean {
@@ -14,7 +16,7 @@ export function login(): Promise<LoginResult> {
   return new Promise((resolve, reject) => {
     wx.login({
       success: ({ code }) => {
-        request<{ token: string; user: { id: number; openid: string } }>({
+        request<{ token: string; user: { id: number; openid: string; nickname: string; avatar: string } }>({
           url: '/auth/login',
           method: 'POST',
           data: { code: code || 'guest' },
@@ -24,12 +26,14 @@ export function login(): Promise<LoginResult> {
             wx.setStorageSync('token', token)
             wx.setStorageSync('userId', user.id)
             wx.setStorageSync('openid', user.openid)
+            wx.setStorageSync('nickname', user.nickname)
+            wx.setStorageSync('avatar', user.avatar)
             const app = getApp<IAppOption>()
             app.globalData.token = token
             app.globalData.userId = user.id
             app.globalData.openid = user.openid
             if (app.loginReady) app.loginReady()
-            resolve({ token, userId: user.id, openid: user.openid })
+            resolve({ token, userId: user.id, openid: user.openid, nickname: user.nickname, avatar: user.avatar })
           })
           .catch(reject)
       },
@@ -45,6 +49,8 @@ export function ensureLogin(): Promise<LoginResult> {
       token: wx.getStorageSync('token'),
       userId: wx.getStorageSync('userId'),
       openid: wx.getStorageSync('openid'),
+      nickname: wx.getStorageSync('nickname'),
+      avatar: wx.getStorageSync('avatar'),
     })
   }
   return login()

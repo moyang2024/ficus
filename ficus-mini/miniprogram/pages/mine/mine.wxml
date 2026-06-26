@@ -1,11 +1,18 @@
 <view class="page-flex mine" style="padding-top:{{statusBarHeight}}px">
   <view class="topbar">我的</view>
   <scroll-view scroll-y class="scroll-body">
-    <view class="scroll-pad">
-    <view class="profile">
-      <view class="profile__avatar">{{avatar?'🖼':'👤'}}</view>
-      <view class="profile__name">{{nickname}}</view>
-    </view>
+    <form bindsubmit="onSave">
+      <view class="profile">
+        <button class="profile__avatar-btn" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
+          <image wx:if="{{_pendingAvatarBase64 || avatar}}" class="profile__avatar"
+            src="{{_pendingAvatarBase64 || (avatar ? apiBase + avatar : '')}}" mode="aspectFill"/>
+          <view wx:else class="profile__avatar profile__avatar--default">👤</view>
+        </button>
+        <input class="profile__name" type="nickname" name="nickname" value="{{nickname}}"
+          placeholder="点击填写昵称" maxlength="20"/>
+        <button class="profile__save" form-type="submit">保存</button>
+      </view>
+    </form>
     <view class="menu">
       <view wx:for="{{menu}}" wx:key="key" class="menu__item" data-key="{{item.key}}" bindtap="onMenu">
         {{item.label}} <text class="arrow">›</text>
@@ -16,6 +23,5 @@
       <view bindtap="onPrivacy">隐私政策</view>
     </view>
     <view class="about">关于「今日吃啥」v1.0.0</view>
-    </view>
   </scroll-view>
 </view>

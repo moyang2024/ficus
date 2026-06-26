@@ -1,5 +1,7 @@
 import { Router } from 'express'
 import { z } from 'zod'
+import { writeFileSync, rmSync, readdirSync } from 'fs'
+import { resolve } from 'path'
 import { getDb } from '../db/connection'
 import { computeHealthProfile } from '../lib/calorie'
 import { rowToShop } from './shops'
@@ -59,6 +61,46 @@ userRouter.put('/preference', (req: AuthedRequest, res) => {
      ON CONFLICT(user_id) DO UPDATE SET avoid_ingredients=excluded.avoid_ingredients, preferred_cuisines=excluded.preferred_cuisines, budget=excluded.budget`
   ).run(req.user!.id, JSON.stringify(p.data.avoid_ingredients), JSON.stringify(p.data.preferred_cuisines), p.data.budget)
   res.json({ ok: true, preference: { user_id: req.user!.id, ...p.data } })
+})
+
+// 资料更新(昵称 + 头像)
+const AVATARS_DIR = resolve(__dirname, '../../data/avatars')
+const MIME_EXT: Record<string, string> = { 'image/png': 'png', 'image/jpeg': 'jpg', 'image/webp': 'webp' }
+const DATA_URI = /^data:image\/(png|jpeg|webp);base64,([A-Za-z0-9+/=]+)$/
+
+const updateProfileSchema = z.object({
+  nickname: z.string().trim().min(1).max(20).optional(),
+  avatarBase64: z.string().optional(),
+})
+
+userRouter.put('/profile', (req: AuthedRequest, res) => {
+  const p = updateProfileSchema.safeParse(req.body)
+  if (!p.success) return res.status(400).json({ ok: false, code: 'INVALID', msg: p.error.message })
+  const { nickname, avatarBase64 } = p.data
+  if (nickname === undefined && avatarBase64 === undefined) {
+    return res.status(400).json({ ok: false, code: 'INVALID', msg: '无更新字段' })
+  }
+
+  if (avatarBase64) {
+    const m = avatarBase64.match(DATA_URI)
+    if (!m) return res.status(400).json({ ok: false, code: 'INVALID', msg: '头像格式非法' })
+    const buf = Buffer.from(m[2], 'base64')
+    if (buf.length > 500 * 1024) {
+      return res.status(400).json({ ok: false, code: 'INVALID', msg: '头像过大(>500KB)' })
+    }
+    const ext = MIME_EXT[`image/${m[1]}`]
+    for (const f of readdirSync(AVATARS_DIR)) {
+      if (f.startsWith(`${req.user!.id}.`)) rmSync(resolve(AVATARS_DIR, f))
+    }
+    writeFileSync(resolve(AVATARS_DIR, `${req.user!.id}.${ext}`), buf)
+    getDb().prepare('UPDATE users SET avatar = ? WHERE id = ?')
+      .run(`/static/avatars/${req.user!.id}.${ext}`, req.user!.id)
+  }
+  if (nickname) {
+    getDb().prepare('UPDATE users SET nickname = ? WHERE id = ?').run(nickname, req.user!.id)
+  }
+  const user = getDb().prepare('SELECT * FROM users WHERE id = ?').get(req.user!.id)
+  res.json({ ok: true, user })
 })
 
 // 健康档案
