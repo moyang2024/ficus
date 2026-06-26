@@ -29,6 +29,7 @@ Component({
     weight: 70,
     activity: 'moderate',
     goal: 'maintain',
+    goalLabel: '维持',
     result: null as ProfileResult | null,
     actOpts: ACT,
     goalOpts: GOAL,
@@ -45,7 +46,8 @@ Component({
           weight: p.weight,
           activity: p.activity_level,
           goal: p.goal,
-          result: { bmr: p.bmr, tdee: p.tdee, calorie_target: p.calorie_target },
+          goalLabel: p.goal === 'lose' ? '减脂' : p.goal === 'gain' ? '增肌' : '维持',
+          result: { bmr: Math.round(p.bmr), tdee: Math.round(p.tdee), calorie_target: Math.round(p.calorie_target) },
         })
       })
       .catch(() => {})
@@ -84,7 +86,15 @@ Component({
       })
         .then((b) => {
           track('health_profile_set')
-          this.setData({ result: { bmr: b.profile.bmr, tdee: b.profile.tdee, calorie_target: b.profile.calorie_target } })
+          const goal = this.data.goal
+          this.setData({
+            result: {
+              bmr: Math.round(b.profile.bmr),
+              tdee: Math.round(b.profile.tdee),
+              calorie_target: Math.round(b.profile.calorie_target),
+            },
+            goalLabel: goal === 'lose' ? '减脂' : goal === 'gain' ? '增肌' : '维持',
+          })
           wx.showToast({ title: '已计算', icon: 'success' })
         })
         .catch(() => wx.showToast({ title: '保存失败', icon: 'none' }))
