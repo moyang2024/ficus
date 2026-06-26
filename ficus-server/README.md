@@ -12,6 +12,17 @@ npm run dev      # tsx 热重载，监听 http://localhost:3000
 
 首次启动自动建表 + 写入 40 家种子餐厅，数据库文件 `data/ficus.db`。
 
+## 环境变量
+
+| 变量 | dev 默认 | 生产 | 说明 |
+|---|---|---|---|
+| `WX_APPID` | `dev-appid` | 必填 | 微信小程序 AppID |
+| `WX_SECRET` | `dev-secret` | 必填 | 微信小程序 AppSecret |
+| `TOKEN_SECRET` | `dev-token-secret` | 必填 | HMAC 签名 token 用的密钥 |
+| `NODE_ENV` | — | `production` | 设为 `production` 即切真实 code2session 并执行启动校验 |
+
+生产模式（`NODE_ENV=production`）启动时若三者任一缺失会直接抛错阻止启动。
+
 ## 测试
 
 ```bash
@@ -52,7 +63,7 @@ curl -s -X PUT http://localhost:3000/api/user/health-profile -H "Authorization: 
 ## 生产化清单（部署前）
 
 - 后端切回 MySQL + Redis（接口/模型已对齐 SQLite）
-- 接入真实微信 `code2session`（替换 `routes/auth.ts` 的 dev TODO）
+- ~~接入真实微信 `code2session`（替换 `routes/auth.ts` 的 dev TODO）~~ ✅ 已接入
 - 接入腾讯位置服务 API（替换种子为真实 POI）
 - 全站 HTTPS + 域名备案 + 合法域名配置
 - 敏感数据字段级加密（本地 SQLite 为明文，仅开发态）

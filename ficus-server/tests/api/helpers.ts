@@ -4,6 +4,7 @@ import { dirname, join } from 'path'
 import { fileURLToPath } from 'url'
 import { setDb, resetDb } from '../../src/db/connection'
 import { seedShops } from '../../src/db/seed'
+import { signToken } from '../../src/lib/token'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const schemaSql = readFileSync(join(__dirname, '../../src/db/schema.sql'), 'utf8')
@@ -23,5 +24,5 @@ export function teardownTestDb() {
   resetDb()
 }
 
-/** 对应插入的 user id=1；token 格式 dev_<id> */
-export const TEST_TOKEN = 'dev_1'
+/** 对应插入的 user id=1；HMAC token 由 signToken 生成 */
+export const TEST_TOKEN = signToken(1)
