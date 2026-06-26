@@ -1,0 +1,21 @@
+[Unit]
+Description=ficus-server (今日吃啥 backend)
+After=network.target
+
+[Service]
+Type=simple
+User=ficus
+Group=ficus
+WorkingDirectory=/opt/ficus-server
+EnvironmentFile=/opt/ficus-server/deploy/.env
+ExecStart=/usr/bin/node /opt/ficus-server/dist/index.js
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=full
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/opt/ficus-server/data
+
+[Install]
+WantedBy=multi-user.target
