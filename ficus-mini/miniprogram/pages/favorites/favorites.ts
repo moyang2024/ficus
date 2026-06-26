@@ -28,7 +28,7 @@ Component({
           const shops = this.data.shops.filter((s) => s.id !== id)
           this.setData({ shops })
         })
-        .catch(() => {})
+        .catch(() => wx.showToast({ title: '操作失败，请重试', icon: 'none' }))
     },
     onRetry() {
       this.load()
