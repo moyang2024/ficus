@@ -23,7 +23,6 @@
           <input class="input" type="digit" placeholder="70" value="{{weight}}" bindinput="onWeight"/>
         </view>
       </view>
-      <view class="field__hint">身高用厘米(cm)、体重用千克(kg)，用于 Mifflin-St Jeor 公式计算基础代谢与每日热量目标。</view>
     </view>
     <view class="card">
       <view class="card__title">活动量</view>

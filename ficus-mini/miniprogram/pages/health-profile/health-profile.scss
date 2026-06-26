@@ -5,7 +5,6 @@
 .field { flex: 1; min-width: 0; }
 .field__label { font-size: 24rpx; color: $text-sub; margin-bottom: 10rpx; }
 .field__unit { color: $theme; font-weight: 600; margin-left: 4rpx; }
-.field__hint { font-size: 22rpx; color: $text-sub; margin-top: 18rpx; line-height: 1.5; }
 .card__title { font-size: 28rpx; font-weight: 600; margin-bottom: 20rpx; }
 .input { width: 100%; box-sizing: border-box; padding: 20rpx 16rpx; background: $bg-page; border-radius: 16rpx; font-size: 28rpx; }
 .chips { display: flex; flex-wrap: wrap; gap: 16rpx; }
