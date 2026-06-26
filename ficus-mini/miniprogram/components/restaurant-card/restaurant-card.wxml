@@ -1,7 +1,8 @@
 <view class="card {{_pressing?'is-press':''}} {{fresh?'card-in':''}} {{mode==='list'?'is-list':''}}" bindtap="onDetail">
   <view class="card__head">
     <view class="card__name">{{shop.name}}</view>
-    <view class="card__fav {{shop.favorited?'is-on':''}}" catchtap="onFavorite">{{shop.favorited ? '❤' : '♡'}}</view>
+    <view wx:if="{{mode==='blacklist'}}" class="card__remove" catchtap="onRemove">移除</view>
+    <view wx:else class="card__fav {{shop.favorited?'is-on':''}}" catchtap="onFavorite">{{shop.favorited ? '❤' : '♡'}}</view>
   </view>
   <view class="card__meta">
     <text>⭐ {{shop.rating}}</text>

@@ -16,5 +16,9 @@ Component({
       const shop = this.data.shop as Shop
       this.triggerEvent('favorite', { id: shop.id, favorited: !!shop.favorited })
     },
+    onRemove() {
+      const shop = this.data.shop as Shop
+      this.triggerEvent('remove', { id: shop.id })
+    },
   },
 })

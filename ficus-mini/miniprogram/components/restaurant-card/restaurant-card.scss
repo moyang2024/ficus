@@ -13,6 +13,12 @@
     transition: transform $dur-card $ease-spring, color $dur-card $ease-out;
     &.is-on { color: $theme; }
   }
+  &__remove {
+    font-size: 26rpx; color: $text-sub;
+    padding: 8rpx 20rpx; border-radius: 999rpx; background: $bg-page;
+    transition: opacity $dur-fast $ease-out;
+    &:active { opacity: 0.5; }
+  }
   &__meta { display: flex; gap: 24rpx; margin: 16rpx 0; color: $text-sub; font-size: 26rpx; }
   &__cuisine { color: $theme; }
   &__tags { display: flex; flex-wrap: wrap; gap: 12rpx; }
