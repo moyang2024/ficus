@@ -14,7 +14,7 @@
     &.is-on { color: $theme; }
   }
   &__remove {
-    font-size: 26rpx; color: $text-sub;
+    font-size: 26rpx; color: $danger;
     padding: 8rpx 20rpx; border-radius: 999rpx; background: $bg-page;
     transition: opacity $dur-fast $ease-out;
     &:active { opacity: 0.5; }
