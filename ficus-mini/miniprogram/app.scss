@@ -17,8 +17,10 @@ page {
 .scroll-body {
   flex: 1;
   min-height: 0;
-  margin: 0 -32rpx; /* 抵消外层 32rpx 横向内边距，让滚动条贴齐屏幕右沿 */
-  padding: 0 32rpx; /* 内容再内缩 32rpx，与标题/按钮对齐 */
+}
+.scroll-pad {
+  padding: 0 32rpx;
+  box-sizing: border-box;
 }
 
 // 通用按钮

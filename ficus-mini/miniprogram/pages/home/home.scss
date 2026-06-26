@@ -1,12 +1,12 @@
 @import '../../styles/theme';
 @import '../../styles/motion';
 
-.home { padding: 0 32rpx; box-sizing: border-box; }
+.home { box-sizing: border-box; }
 
 .topbar {
   position: relative;
   display: flex; align-items: center;
-  box-sizing: border-box; animation: fade-up $dur-base $ease-out both;
+  padding: 0 32rpx; box-sizing: border-box; animation: fade-up $dur-base $ease-out both;
   &__loc { font-size: 28rpx; color: $text-main; }
   &__center {
     position: absolute; left: 50%; top: 50%;
@@ -14,7 +14,7 @@
   }
 }
 
-.decision { display: flex; flex-direction: column; align-items: center; padding: 60rpx 0 40rpx; }
+.decision { display: flex; flex-direction: column; align-items: center; padding: 60rpx 32rpx 40rpx; }
 
 // 核心按钮：idle 居中大圆 / loading 上移+spinner / done 小尺寸换一批
 .main-btn {
