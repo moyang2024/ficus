@@ -1,6 +1,6 @@
 @import '../../styles/theme';
-.health { padding: 0 32rpx; box-sizing: border-box; }
-.topbar { padding: 24rpx 0; font-size: 34rpx; font-weight: 600; }
+.health { box-sizing: border-box; }
+.topbar { padding: 24rpx 32rpx; font-size: 34rpx; font-weight: 600; }
 .target-card { background: $bg-card; border-radius: $radius-card; padding: 40rpx; box-shadow: $shadow-card; margin-bottom: 24rpx; }
 .target-card__num { font-size: 48rpx; font-weight: 700; color: $theme; margin-bottom: 24rpx; }
 .unit { font-size: 26rpx; color: $text-sub; font-weight: 400; }

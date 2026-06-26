@@ -1,6 +1,7 @@
 <view class="page-flex health" style="padding-top:{{statusBarHeight}}px">
   <view class="topbar">健康管理</view>
   <scroll-view scroll-y class="scroll-body">
+    <view class="scroll-pad">
     <block wx:if="{{hasProfile}}">
       <view class="target-card">
         <view class="target-card__num">{{intake}}<text class="unit">/{{target}} kcal</text></view>
@@ -30,5 +31,6 @@
 
     <view class="tip">💡 小贴士：保证每日蛋白质摄入，少油少糖更健康。</view>
     <view class="disclaimer">* 以上热量数据仅供参考，不构成医疗建议。</view>
+    </view>
   </scroll-view>
 </view>

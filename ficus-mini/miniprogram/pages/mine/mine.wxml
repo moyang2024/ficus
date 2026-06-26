@@ -1,6 +1,7 @@
 <view class="page-flex mine" style="padding-top:{{statusBarHeight}}px">
   <view class="topbar">我的</view>
   <scroll-view scroll-y class="scroll-body">
+    <view class="scroll-pad">
     <view class="profile">
       <view class="profile__avatar">{{avatar?'🖼':'👤'}}</view>
       <view class="profile__name">{{nickname}}</view>
@@ -15,5 +16,6 @@
       <view bindtap="onPrivacy">隐私政策</view>
     </view>
     <view class="about">关于「今日吃啥」v1.0.0</view>
+    </view>
   </scroll-view>
 </view>

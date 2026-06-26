@@ -1,10 +1,11 @@
 @import '../../styles/theme';
-.list { padding: 0 32rpx; box-sizing: border-box; }
+.list { box-sizing: border-box; }
 
 // 第一行：返回 + 标题（高度对齐胶囊带，标题居中）
 .nav1 {
   position: relative;
-  display: flex; align-items: center; box-sizing: border-box;
+  display: flex; align-items: center;
+  padding: 0 32rpx; box-sizing: border-box;
   &__back {
     display: flex; align-items: center; justify-content: center;
     width: 64rpx; height: 64rpx; margin-left: -12rpx; /* 放大点击区，视觉稍外扩 */
@@ -23,7 +24,7 @@
 }
 
 // 第二行：搜索 + 筛选（位于胶囊带下方，无需避让胶囊）
-.nav2 { display: flex; align-items: center; gap: 16rpx; padding: 8rpx 0; box-sizing: border-box; }
+.nav2 { display: flex; align-items: center; gap: 16rpx; padding: 8rpx 32rpx; box-sizing: border-box; }
 .nav2__search { flex: 1; min-width: 0; }
 .nav2__input {
   width: 100%; box-sizing: border-box;
@@ -34,7 +35,7 @@
 .nav2__filter { color: $theme; font-size: 28rpx; }
 
 // 第三行：排序
-.sort { display: flex; gap: 24rpx; padding: 16rpx 0; }
+.sort { display: flex; gap: 24rpx; padding: 16rpx 32rpx; }
 .sort__item { font-size: 26rpx; color: $text-sub; padding-bottom: 8rpx; }
 .sort__item.is-active { color: $theme; border-bottom: 4rpx solid $theme; font-weight: 600; }
 
