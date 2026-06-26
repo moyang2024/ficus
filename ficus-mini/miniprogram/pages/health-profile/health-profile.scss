@@ -3,10 +3,15 @@
 .card { background: $bg-card; border-radius: $radius-card; padding: 32rpx; margin-bottom: 24rpx; box-shadow: $shadow-card; }
 .row3 { display: flex; gap: 16rpx; }
 .field { flex: 1; min-width: 0; }
-.field__label { font-size: 24rpx; color: $text-sub; margin-bottom: 10rpx; }
+.field__label { font-size: 24rpx; color: $text-sub; margin-bottom: 10rpx; text-align: center; }
 .field__unit { color: $theme; font-weight: 600; margin-left: 4rpx; }
 .card__title { font-size: 28rpx; font-weight: 600; margin-bottom: 20rpx; }
-.input { width: 100%; box-sizing: border-box; padding: 20rpx 16rpx; background: $bg-page; border-radius: 16rpx; font-size: 28rpx; }
+.input {
+  width: 100%; box-sizing: border-box;
+  height: 76rpx; line-height: 76rpx; padding: 0 16rpx; /* 固定高+等高行高：文字居中、聚焦不上移 */
+  text-align: center;
+  background: $bg-page; border-radius: 16rpx; font-size: 28rpx;
+}
 .chips { display: flex; flex-wrap: wrap; gap: 16rpx; }
 .chip { padding: 14rpx 32rpx; border-radius: 999rpx; background: $bg-page; font-size: 26rpx; border: 1rpx solid $border; }
 .chip.is-on { background: $theme; color: #fff; border-color: $theme; }
