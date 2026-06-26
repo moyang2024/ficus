@@ -1,6 +1,7 @@
 <view class="page-flex hp" style="padding-top:{{statusBarHeight}}px">
   <nav-bar title="健康档案"></nav-bar>
   <scroll-view scroll-y class="scroll-body">
+    <view class="scroll-pad">
     <view class="card">
       <view class="card__title">性别</view>
       <view class="chips">
@@ -61,5 +62,6 @@
       </view>
     </view>
     <view class="disclaimer">* 基于 Mifflin-St Jeor 公式，仅供参考，不构成医疗建议。</view>
+    </view>
   </scroll-view>
 </view>

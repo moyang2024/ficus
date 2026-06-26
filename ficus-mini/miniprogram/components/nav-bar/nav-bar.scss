@@ -1,7 +1,8 @@
 @import '../../styles/theme';
 .navbar {
   position: relative;
-  display: flex; align-items: center; box-sizing: border-box;
+  display: flex; align-items: center;
+  padding: 0 32rpx; box-sizing: border-box;
   &__back {
     display: flex; align-items: center; justify-content: center;
     width: 64rpx; height: 64rpx; margin-left: -12rpx;

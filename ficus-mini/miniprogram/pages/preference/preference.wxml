@@ -9,6 +9,7 @@ module.exports = { contains: contains };
 <view class="page-flex pref" style="padding-top:{{statusBarHeight}}px">
   <nav-bar title="口味偏好"></nav-bar>
   <scroll-view scroll-y class="scroll-body">
+    <view class="scroll-pad">
     <view class="card">
       <view class="card__title">默认预算（元/人）</view>
       <input class="input" type="digit" value="{{budget}}" bindinput="onBudget"/>
@@ -28,5 +29,6 @@ module.exports = { contains: contains };
       </view>
     </view>
     <view class="btn-primary save-btn" bindtap="onSave">保存</view>
+    </view>
   </scroll-view>
 </view>
