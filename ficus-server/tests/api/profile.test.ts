@@ -80,6 +80,25 @@ describe('PUT /api/user/profile', () => {
     expect(res.status).toBe(400)
   })
 
+  it('avatar 解码后 > 500KB → 400', async () => {
+    // 716800 个 base64 字符解码约 537KB,超过 500KB 上限;整体 < 2mb body limit
+    const big = 'data:image/png;base64,' + 'A'.repeat(700 * 1024)
+    const res = await request(createApp())
+      .put('/api/user/profile')
+      .set('Authorization', `Bearer ${TEST_TOKEN}`)
+      .send({ avatarBase64: big })
+    expect(res.status).toBe(400)
+    expect(res.body.code).toBe('INVALID')
+  })
+
+  it('avatar 非白名单 mime(gif)→ 400', async () => {
+    const res = await request(createApp())
+      .put('/api/user/profile')
+      .set('Authorization', `Bearer ${TEST_TOKEN}`)
+      .send({ avatarBase64: 'data:image/gif;base64,R0lGODlh' })
+    expect(res.status).toBe(400)
+  })
+
   it('两者都缺 → 400', async () => {
     const res = await request(createApp())
       .put('/api/user/profile')
