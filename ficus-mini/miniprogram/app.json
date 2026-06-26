@@ -8,7 +8,9 @@
     "pages/preference/preference",
     "pages/health-profile/health-profile",
     "pages/agreement/agreement",
-    "pages/privacy/privacy"
+    "pages/privacy/privacy",
+    "pages/favorites/favorites",
+    "pages/blacklist/blacklist"
   ],
   "window": {
     "navigationBarTextStyle": "black",

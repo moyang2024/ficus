@@ -21,8 +21,6 @@ Component({
   methods: {
     onMenu(e: WechatMiniprogram.TouchEvent) {
       const key = e.currentTarget.dataset.key as string
-      if (key === 'favorites') { wx.navigateTo({ url: '/pages/shop-list/shop-list?only_favorite=1' }); return }
-      if (key === 'blacklist') { wx.navigateTo({ url: '/pages/shop-list/shop-list?only_blacklist=1' }); return }
       wx.navigateTo({ url: `/pages/${key}/${key}` })
     },
     onAgreement() {
