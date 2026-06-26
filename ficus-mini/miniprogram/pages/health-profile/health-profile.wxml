@@ -8,10 +8,22 @@
         <view class="chip {{gender==='female'?'is-on':''}}" data-v="female" bindtap="pickGender">女</view>
       </view>
     </view>
-    <view class="card row3">
-      <input class="input" type="number" placeholder="年龄" value="{{age}}" bindinput="onAge"/>
-      <input class="input" type="digit" placeholder="身高 cm" value="{{height}}" bindinput="onHeight"/>
-      <input class="input" type="digit" placeholder="体重 kg" value="{{weight}}" bindinput="onWeight"/>
+    <view class="card">
+      <view class="row3">
+        <view class="field">
+          <view class="field__label">年龄 <text class="field__unit">岁</text></view>
+          <input class="input" type="number" placeholder="30" value="{{age}}" bindinput="onAge"/>
+        </view>
+        <view class="field">
+          <view class="field__label">身高 <text class="field__unit">cm</text></view>
+          <input class="input" type="digit" placeholder="175" value="{{height}}" bindinput="onHeight"/>
+        </view>
+        <view class="field">
+          <view class="field__label">体重 <text class="field__unit">kg</text></view>
+          <input class="input" type="digit" placeholder="70" value="{{weight}}" bindinput="onWeight"/>
+        </view>
+      </view>
+      <view class="field__hint">身高用厘米(cm)、体重用千克(kg)，用于 Mifflin-St Jeor 公式计算基础代谢与每日热量目标。</view>
     </view>
     <view class="card">
       <view class="card__title">活动量</view>
