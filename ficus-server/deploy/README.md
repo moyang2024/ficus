@@ -21,9 +21,11 @@ sudo ./setup.sh https://github.com/<org>/<repo>.git   # 二次跑：构建 + 启
 
 ## 日常发版
 
+以 `ficus` 身份运行（`ficus` 已被 setup.sh 配好 sudoers 免密重启服务；它本身是 nologin，用 `sudo -u` 切身份即可，无需登录 shell）：
+
 ```bash
-ssh <user>@<server>
-cd /opt/ficus-server && ./deploy/deploy.sh
+ssh <admin>@<server>
+sudo -u ficus /opt/ficus-server/deploy/deploy.sh
 ```
 
 `deploy.sh` 流程：拉代码 → 构建 → 热替换 `dist` → 重启 → 探活 `/api/health`。**探活失败会自动回滚到 `dist.prev`**，退出码非 0。
