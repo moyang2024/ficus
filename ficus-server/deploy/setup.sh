@@ -46,13 +46,17 @@ if [ ! -f "$DEPLOY_DIR/.env" ]; then
   fi
 fi
 
-# 判定 secrets 是否齐备（值非空）
+# 判定 secrets 是否齐备：值非空 且 非占位符
 secrets_ready=false
 if [ -f "$DEPLOY_DIR/.env" ] \
    && grep -q '^WX_APPID=.' "$DEPLOY_DIR/.env" \
    && grep -q '^WX_SECRET=.' "$DEPLOY_DIR/.env" \
    && grep -q '^TOKEN_SECRET=.' "$DEPLOY_DIR/.env"; then
-  secrets_ready=true
+  if grep -qE '^WX_APPID=your-wx-appid$|^WX_SECRET=your-wx-secret$|^TOKEN_SECRET=change-me-to-a-long-random-string$' "$DEPLOY_DIR/.env"; then
+    echo "WARN: $DEPLOY_DIR/.env 仍含占位符值，请填入真实凭据后重跑。"
+  else
+    secrets_ready=true
+  fi
 fi
 
 if [ "$secrets_ready" = true ]; then
@@ -95,8 +99,12 @@ ufw --force enable || true
 echo "==> certbot (interactive)"
 read -r -p "Domain pointing to this server (empty to skip HTTPS): " DOMAIN
 if [ -n "$DOMAIN" ]; then
-  read -r -p "Email for Let's Encrypt: " EMAIL
-  certbot --nginx -d "$DOMAIN" --non-interactive --agree-tos -m "$EMAIL" --redirect
+  read -r -p "Email for Let's Encrypt (empty to skip for now): " EMAIL
+  if [ -z "$EMAIL" ]; then
+    echo "INFO: email empty, skip certbot. Run later: certbot --nginx -d $DOMAIN"
+  else
+    certbot --nginx -d "$DOMAIN" --non-interactive --agree-tos -m "$EMAIL" --redirect
+  fi
 else
   echo "INFO: skip certbot. Run later: certbot --nginx -d <domain>"
 fi
