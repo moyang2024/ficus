@@ -44,17 +44,20 @@ cmd_install() {
   fi
 
   # 交互读取配置
-  [ -n "$repo_url" ] || read -r -p "ficus 仓库 URL: " repo_url
-  [ -n "$repo_url" ] || die "必须提供仓库 URL"
   local domain email appid wx_secret token_secret
+  # 仓库 URL 仅在尚未 clone 时需要（已预 clone 到 /opt/ficus 则跳过提问）
+  if [ ! -d "$MONO_DIR/.git" ] && [ -z "$repo_url" ]; then
+    read -r -p "ficus 仓库 URL: " repo_url
+  fi
   read -r -p "域名(指向本机，留空跳过 HTTPS): " domain
   read -r -p "邮箱(Let's Encrypt，留空跳过): " email
   read -r -p "WX_APPID: " appid
   read -r -s -p "WX_SECRET(输入隐藏): " wx_secret; echo
   token_secret="$(openssl rand -hex 32 2>/dev/null || echo "change-me-$(date +%s)")"
 
-  log "clone ficus 到 $MONO_DIR"
+  log "clone ficus 到 $MONO_DIR（已存在则跳过）"
   if [ ! -d "$MONO_DIR/.git" ]; then
+    [ -n "$repo_url" ] || die "必须提供仓库 URL"
     git clone "$repo_url" "$MONO_DIR"
   fi
   mkdir -p "$DATA_DIR" "$BACKUP_DIR"
