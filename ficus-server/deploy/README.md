@@ -48,6 +48,18 @@ sudo -u ficus crontab -e
 # 写入：  0 3 * * * /opt/ficus-server/deploy/backup.sh
 ```
 
+## 从备份恢复
+
+```bash
+sudo systemctl stop ficus
+cd /opt/ficus-server
+cp data/ficus.db "data/ficus.db.broken.$(date +%s)"   # 先留一份当前的，便于事后排查
+gunzip -c data/backups/ficus-<时间戳>.db.gz > data/ficus.db
+chown ficus:ficus data/ficus.db
+sudo systemctl start ficus
+curl http://127.0.0.1:3000/api/health
+```
+
 ## 排障
 
 - 服务日志：`journalctl -u ficus -f`
