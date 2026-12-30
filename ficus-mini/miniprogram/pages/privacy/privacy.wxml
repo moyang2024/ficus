@@ -1,6 +1,42 @@
 <view class="page-flex doc" style="padding-top:{{statusBarHeight}}px">
   <nav-bar title="隐私政策"></nav-bar>
   <scroll-view scroll-y class="scroll-body">
-    <view class="body">「今日吃啥」仅在您授权后获取定位（用于周边餐厅推荐）。您的偏好、收藏、黑名单、健康档案、饮食记录用于个性化推荐，存储于服务端并按账户隔离。本应用不以任何形式向第三方出售您的个人信息。健康模块数据仅供参考，不构成医疗建议。</view>
+    <view class="body">
+      <view class="updated">更新日期：2026年6月26日</view>
+
+      <view class="intro">「今日吃啥」（以下简称"本应用"）非常重视您的个人信息保护。本政策说明本应用收集、使用、存储和保护您个人信息的方式。请您在使用前仔细阅读本政策，使用本应用即视为您同意本政策所述的处理方式。</view>
+
+      <view class="h2">一、我们收集的信息</view>
+      <view>1. <text class="em">地理位置</text>：仅在您授权后获取您的位置信息，用于推荐您周边的餐厅。您可随时在系统设置中关闭定位授权。</view>
+      <view>2. <text class="em">微信授权信息</text>：包括您的 openid、昵称、头像，用于账号识别与登录。</view>
+      <view>3. <text class="em">应用数据</text>：您在应用内设置的口味偏好、收藏、黑名单、健康档案及饮食记录等。</view>
+
+      <view class="h2">二、信息的使用</view>
+      <view>1. 您的偏好、收藏、黑名单、健康档案、饮食记录用于为您提供个性化推荐与功能服务。</view>
+      <view>2. 您的信息仅用于本应用功能的实现与优化，不会用于本协议以外的其他用途。</view>
+
+      <view class="h2">三、信息的存储与保护</view>
+      <view>1. 您的应用数据存储于服务端，并按账户隔离，仅您本人可访问。</view>
+      <view>2. 我们采取合理的安全措施保护您的个人信息，防止未经授权的访问、使用或泄露。</view>
+
+      <view class="h2">四、信息共享与披露</view>
+      <view>1. <text class="em">本应用不以任何形式向第三方出售您的个人信息。</text></view>
+      <view>2. 未经您同意，我们不会向第三方共享您的个人信息，但法律法规另有规定或政府机关依法要求的除外。</view>
+
+      <view class="h2">五、您的权利</view>
+      <view>1. 您可在系统设置中管理（开启或关闭）地理位置等授权。</view>
+      <view>2. 您可通过清除应用数据或联系我们删除您的相关信息。</view>
+
+      <view class="h2">六、未成年人保护</view>
+      <view>本应用主要面向成年人。若您是未成年人，请在监护人指导下使用本应用，并确保已获得监护人的同意。</view>
+
+      <view class="h2">七、免责声明</view>
+      <view>本应用健康模块涉及的卡路里、营养等数据仅为参考估算，<text class="em">不构成任何医疗建议</text>。如有健康问题，请咨询专业医师。</view>
+
+      <view class="h2">八、政策更新</view>
+      <view>本应用有权根据需要修订本隐私政策，更新后的政策自公布之日起生效。您继续使用本应用即视为同意修订后的内容。</view>
+
+      <view class="outro">如您对本隐私政策有任何疑问，可通过本应用内反馈与我们联系。</view>
+    </view>
   </scroll-view>
 </view>
