@@ -62,7 +62,7 @@ curl -s -X PUT http://localhost:3000/api/user/health-profile -H "Authorization: 
 
 ## 生产化清单（部署前）
 
-- 后端切回 MySQL + Redis（接口/模型已对齐 SQLite）
+- 按需迁移：单实例可用 SQLite（已开 WAL），多实例 / 高写入（埋点表）扛不住时再上 MySQL + Redis（接口/模型已对齐 SQLite）
 - ~~接入真实微信 `code2session`（替换 `routes/auth.ts` 的 dev TODO）~~ ✅ 已接入
 - 接入腾讯位置服务 API（替换种子为真实 POI）
 - 全站 HTTPS + 域名备案 + 合法域名配置
